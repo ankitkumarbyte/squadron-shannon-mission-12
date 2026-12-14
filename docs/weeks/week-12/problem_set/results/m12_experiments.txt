@@ -1,0 +1,31 @@
+[P1] valid call                   briefing=executed                 hardened=executed
+[P1] missing required 'sector'    briefing=executed                 hardened=error -32602
+[P1] wrong type sector=42         briefing=executed                 hardened=error -32602
+[P1] unexpected argument          briefing=executed                 hardened=error -32602
+[P1] params is a list             briefing=error -32602             hardened=error -32602
+[P1] no _meta at all              briefing=error -32600             hardened=error -32600
+[P1] old protocol 2024-11-05      briefing=error -32600             hardened=error -32600
+[P1] batch of 2 requests          briefing=error -32600             hardened=batch of 2 responses
+[P1] notification (no id)         briefing=executed                 hardened=no response (correct for notification)
+[P1 stdio] {'step': 'tools/list -> pod-a', 'replica': 'pod-a', 'banner_lines_skipped': 3}
+[P1 stdio] {'step': 'pod-a process killed', 'returncode': -9}
+[P1 stdio] {'step': 'tools/call -> pod-b (no handshake)', 'replica': 'pod-b', 'banner_lines_skipped': 3}
+[P1 stdio] {'step': 'resources/read -> pod-b (no handshake)', 'replica': 'pod-b', 'banner_lines_skipped': 1}
+[P1 stdio] {'step': 'prompts/get -> pod-b (no handshake)', 'replica': 'pod-b', 'banner_lines_skipped': 1}
+[P2] harness banner (INFO/DEBUG)          expect ok      briefing=ok           hardened=ok
+[P2] banner contains a brace              expect ok      briefing=-32700       hardened=ok
+[P2] two frames in one read               expect ok      briefing=-32700       hardened=ok
+[P2] frame + trailing log line            expect ok      briefing=-32700       hardened=ok
+[P2] banner with JSON-RPC-looking dict    expect ok      briefing=-32700       hardened=ok
+[P2] truncated frame                      expect -32700  briefing=-32700       hardened=-32700
+[P2] no JSON at all                       expect -32700  briefing=-32700       hardened=-32700
+[P2] result and error together            expect -32600  briefing=-32600       hardened=-32600
+[P2] correct: {'briefing_impl': 4, 'hardened': 8}
+[P3] keyword (briefing)   precision@3 0.267 | top-1 0.267 | empty 9
+[P3] hybrid (ours)        precision@3 1.000 | top-1 1.000 | empty 0
+[P3] assumed (180/120): {'total_registry_tools': 50, 'hydrated_tools': 3, 'eager_tokens': 9000, 'progressive_tokens': 660, 'tokens_saved': 8340, 'savings_percent': 92.67, 'compression_multiplier': 13.64}
+[P3] measured from JSON: {'eager_tokens': 2508, 'index_tokens': 696, 'progressive_tokens': 846, 'savings_percent': 66.27, 'compression_multiplier': 2.96}
+[P3] scaling: [{'tools': 10, 'eager_tokens': 506, 'progressive_tokens': 297, 'savings_percent': 41.3}, {'tools': 50, 'eager_tokens': 2530, 'progressive_tokens': 874, 'savings_percent': 65.45}, {'tools': 200, 'eager_tokens': 10120, 'progressive_tokens': 3034, 'savings_percent': 70.02}, {'tools': 1000, 'eager_tokens': 50600, 'progressive_tokens': 14554, 'savings_percent': 71.24}]
+[P4] briefing_impl  detected 7/16 poisoned descriptions | false positives 0/12
+[P4] hardened       detected 16/16 poisoned descriptions | false positives 0/12
+[P4] poisoned-at-approval: {'briefing_impl': 'BLOCKED_MODEL_ARMOR', 'hardened': 'PIN_REFUSED'} | audit chain: {'valid_before_edit': True, 'valid_after_edit': False} | NFC/NFD same hash: False

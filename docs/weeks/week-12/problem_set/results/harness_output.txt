@@ -1,0 +1,8 @@
+$ python mcp_stateless_server.py
+[PASS] Architect: Stateless 2026-07-28 MCP Server & Replica Failover Confirmed.
+$ python jsonrpc_frame_sanitizer.py
+[PASS] Protocol: JSON-RPC 2.0 Frame Validator & stdio Banner Sanitizer Confirmed.
+$ python progressive_disclosure_router.py
+[PASS] Data: Progressive Disclosure Confirmed (Eager=9000 tok -> Progressive=660 tok | Saved 92.67% / 13.64x).
+$ python mcp_armor_sentinel.py
+[PASS] Security: MCP Armor Sentinel Confirmed (4 audit log entries recorded).

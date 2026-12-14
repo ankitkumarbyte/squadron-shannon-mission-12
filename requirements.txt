@@ -1,0 +1,6 @@
+# Mission 12 — Python 3.10+. All modules use the standard library only.
+pytest>=8.0
+# optional: rebuild the PDFs (tools/build_pdfs.py)
+markdown>=3.5
+pygments>=2.17
+pypdf>=4.0
